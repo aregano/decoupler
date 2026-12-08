@@ -182,6 +182,7 @@ def network(
     by_abs: bool = True,
     size_node: int = 5,
     size_label: float | int = 2.5,
+    c_label: str = "black",
     s_cmap: str = "RdBu_r",
     t_cmap: str = "viridis",
     vcenter: bool = False,
@@ -290,6 +291,8 @@ def network(
     ax4 = bp.fig.add_subplot(gs[-1, -1])
     kw_igraph.setdefault("layout", layout)
     kw_igraph.setdefault("vertex_size", (size_node * bp.dpi) / (bp.figsize[0] * bp.figsize[0]))
+    kw_igraph.setdefault("vertex_label_size", size_label)
+    kw_igraph.setdefault("vertex_label_color", c_label)
     ig.plot(g, target=ax1, bbox_inches="tight", **kw_igraph)
     if is_cmap:
         sm = matplotlib.cm.ScalarMappable(norm=s_norm, cmap=s_cmap)
@@ -332,3 +335,4 @@ def network(
     )
     ax3.axis("off")
     return bp._return()
+
